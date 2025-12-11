@@ -1,0 +1,39 @@
+{
+  "groups": [
+    {
+      "id": "1765266263378",
+      "name": "Test",
+      "channels": [
+        {
+          "id": "UC1wnOopnBuSvd-98O1Is84A",
+          "title": "AI튜터랩",
+          "handle": "@ai튜터랩",
+          "subscriberCount": "1420",
+          "videoCount": "46",
+          "thumbnailUrl": "https://yt3.ggpht.com/rTWJ6K4EIkrv3SJ9DyiZ3tebGHxGh6zoPWVCdpL9-I8JYDXrQC8vscTNtu_rz-xlvZl5A5eA=s88-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "id": "UCf9yTGvaf5HL8CCPxIanENg",
+          "title": "알린 ALINN",
+          "handle": "@ailifeinnovation",
+          "subscriberCount": "170000",
+          "videoCount": "89",
+          "thumbnailUrl": "https://yt3.ggpht.com/IJn-bt0oTKg3oKZ6gBUn0esXEJ-EgTE1sUssZ4ek7i8_hP1EJsOB94HmzQ0FnIDuH9plTJpPOUc=s88-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "id": "UCGDE7aBtt__ZRXmzJhFoGLA",
+          "title": "강지훈",
+          "handle": "@gangjhxxn",
+          "subscriberCount": "11900",
+          "videoCount": "56",
+          "thumbnailUrl": "https://yt3.ggpht.com/8BeRiTnHWLr8hB33ZQBYt1KRLrW2YpUGGn3KYxEhAwBOWMBNPaoD3LuC1JqPTlQYpGTmoMl_JJ0=s88-c-k-c0x00ffffff-no-rj"
+        }
+      ]
+    },
+    {
+      "id": "1765449396742",
+      "name": "@GangJHxxn",
+      "channels": []
+    }
+  ]
+}
