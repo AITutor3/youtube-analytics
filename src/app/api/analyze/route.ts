@@ -4,7 +4,7 @@ import { analyzePopularity } from '@/lib/gemini';
 
 export async function POST(request: NextRequest) {
     try {
-        const { channelId } = await request.json();
+        const { channelId, language = 'ko' } = await request.json();
         if (!channelId) {
             return NextResponse.json({ error: 'Channel ID is required' }, { status: 400 });
         }
@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
         // 4. Analyze
         let analysis = '';
         if (highPerformingVideos.length > 0) {
-            analysis = await analyzePopularity(highPerformingVideos, averageViews);
+            analysis = await analyzePopularity(highPerformingVideos, averageViews, language);
         } else {
             analysis = "No videos in the last 10 exceeded the average view count.";
         }

@@ -1,0 +1,57 @@
+Product Specification Document: YouTube Analyzer
+
+1. Product Overview
+   Product Name: YouTube Analyzer
+   Summary: An intelligent web application designed to track YouTube trends and provide deep AI-powered analytics for specific contents and creators. It leverages the Google Gemini AI model to explain metrics and video performance, helping users understand "why" a video is successful.
+
+2. Purpose & Value Proposition
+   - For Creators: specific channel analysis to understand competitor performance or own channel growth.
+   - For Marketers: Trend tracking across different countries and categories.
+   - For Viewers: discovering hot content easily.
+   - Core Value: Beyond simple numbers, it provides qualitative AI insights into video performance.
+
+3. Key Features
+
+   3.1. Hot Issues (Trend Finder)
+   - Functionality: Users can browse trending videos based on real-time data.
+   - Filters:
+     - Region/Country: United States (US), South Korea (KR), Japan (JP), United Kingdom (GB), India (IN), Brazil (BR).
+     - Category: All, Music, Gaming, Entertainment, Sports, News & Politics, Science & Technology.
+   - Display: Grid view of videos with thumbnails, titles, channel names, view counts, and published dates.
+   - Purpose: To quickly identify what is viral right now in specific markets.
+
+   3.2. Channel Analysis (AI-Powered)
+   - Functionality: Detailed performance breakdown of a specific YouTube channel.
+   - Workflow:
+     1. Select a "Group" of channels (e.g., "Tech Reviewers").
+     2. Select a target "Channel" from the group.
+     3. Trigger "Analyze Channel".
+   - Metrics Displayed:
+     - Average View Count (calculated from recent 10 videos).
+     - Recent Video List: Thumbnails, titles, and view counts for the last 10 uploads.
+     - "HOT" Badge: Visual indicator for videos performing exceptionally well (likely above average).
+   - AI Insight:
+     - Uses Google Gemini 2.5-flash model.
+     - Generates a textual analysis explaining the channel's recent performance trends, potentially analyzing titles, thumbnails, and engagement metrics to provide qualitative feedback.
+
+   3.3. Group Management
+   - Functionality: Users can organize YouTube channels into custom "Groups" (implied feature).
+   - Purpose: To manage lists of competitors, favorites, or specific niches for easier regular analysis without searching for channels every time.
+
+4. User Experience (UX) Flow
+   - Landing Page: Welcomes the user and offers two main paths: "Hot Issues" for discovery and "AI Analysis" for deep dive.
+   - Navigation: Use of cards and sidebar (implied) for easy switching between tools.
+   - Design: Dark/Light mode compatible (using CSS variables like --background, --text-secondary), clean card-based layout, responsive design for various screen sizes.
+
+5. Technical Specifications
+   - Framework: Next.js 15+ (App Router).
+   - Language: TypeScript.
+   - Styling: CSS Modules / Global CSS with variables.
+   - External APIs:
+     - YouTube Data API v3 (for fetching video and channel stats).
+     - Google Gemini API (via @google/generative-ai) for generating text analysis.
+   - Data handling: JSON-based communication between client and Next.js API routes.
+
+6. Deployment & Environment
+   - Optimized for deployment on Vercel.
+   - Requires Environment Variables for API Keys (YouTube API Key, Gemini API Key).

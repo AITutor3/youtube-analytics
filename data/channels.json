@@ -2,7 +2,7 @@
   "groups": [
     {
       "id": "1765266263378",
-      "name": "Test",
+      "name": "AI유튜버",
       "channels": [
         {
           "id": "UC1wnOopnBuSvd-98O1Is84A",
@@ -27,13 +27,16 @@
           "subscriberCount": "11900",
           "videoCount": "56",
           "thumbnailUrl": "https://yt3.ggpht.com/8BeRiTnHWLr8hB33ZQBYt1KRLrW2YpUGGn3KYxEhAwBOWMBNPaoD3LuC1JqPTlQYpGTmoMl_JJ0=s88-c-k-c0x00ffffff-no-rj"
+        },
+        {
+          "id": "UCAAj5mFm22pV99ucbcTZx-Q",
+          "title": "GPT PARK의 AI팩트",
+          "handle": "@aifact-gptpark",
+          "subscriberCount": "27800",
+          "videoCount": "66",
+          "thumbnailUrl": "https://yt3.ggpht.com/niVQzybrz8DkJkYEUfQSuR5VjMel6g1ze3TWG43OkALxXseE9HrquWUD6hoVakRgI-NymhR-ig=s88-c-k-c0x00ffffff-no-rj"
         }
       ]
-    },
-    {
-      "id": "1765449396742",
-      "name": "@GangJHxxn",
-      "channels": []
     }
   ]
 }

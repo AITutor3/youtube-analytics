@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   description: 'Analyze YouTube trends and channels',
 };
 
+import { LanguageProvider } from '@/context/LanguageContext';
+
 export default function RootLayout({
   children,
 }: {
@@ -18,12 +20,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className="layout">
-          <Sidebar />
-          <main className="main-content">
-            {children}
-          </main>
-        </div>
+        <LanguageProvider>
+            <div className="layout">
+            <Sidebar />
+            <main className="main-content">
+                {children}
+            </main>
+            </div>
+        </LanguageProvider>
       </body>
     </html>
   );

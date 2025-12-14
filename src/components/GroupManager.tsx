@@ -1,6 +1,8 @@
+// @ts-nocheck
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface Channel {
     id: string;
@@ -17,6 +19,7 @@ interface Group {
 }
 
 export default function GroupManager() {
+    const { t } = useLanguage();
     const [groups, setGroups] = useState<Group[]>([]);
     const [newGroupName, setNewGroupName] = useState('');
     const [loading, setLoading] = useState(false);
@@ -24,6 +27,10 @@ export default function GroupManager() {
     // For adding channels
     const [activeGroupId, setActiveGroupId] = useState<string | null>(null);
     const [newChannelHandle, setNewChannelHandle] = useState('');
+
+    // For editing groups
+    const [editingGroupId, setEditingGroupId] = useState<string | null>(null);
+    const [editingName, setEditingName] = useState('');
 
     const fetchGroups = async () => {
         try {
@@ -57,6 +64,42 @@ export default function GroupManager() {
         }
     };
 
+    const deleteGroup = async (id: string) => {
+        if (!confirm('Are you sure you want to delete this group?')) return;
+        setLoading(true);
+        try {
+            await fetch(`/api/groups?id=${id}`, { method: 'DELETE' });
+            fetchGroups();
+        } catch (err) {
+            alert('Failed to delete group');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const startEditing = (group: Group) => {
+        setEditingGroupId(group.id);
+        setEditingName(group.name);
+    };
+
+    const saveGroupName = async (id: string) => {
+        if (!editingName.trim()) return;
+        setLoading(true);
+        try {
+            await fetch('/api/groups', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ id, name: editingName }),
+            });
+            setEditingGroupId(null);
+            fetchGroups();
+        } catch (err) {
+            alert('Failed to update group');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     const addChannel = async (groupId: string) => {
         if (!newChannelHandle.trim()) return;
         setLoading(true);
@@ -71,7 +114,6 @@ export default function GroupManager() {
                 alert(err.error || 'Failed to add channel');
             } else {
                 setNewChannelHandle('');
-                // setActiveGroupId(null); // Keep open to add more?
                 fetchGroups();
             }
         } catch (err) {
@@ -87,13 +129,13 @@ export default function GroupManager() {
             <div className="card" style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
                 <input
                     type="text"
-                    placeholder="New Group Name"
+                    placeholder={t('groups.newGroupName')}
                     value={newGroupName}
                     onChange={(e) => setNewGroupName(e.target.value)}
                     style={{ maxWidth: '300px' }}
                 />
                 <button className="btn btn-primary" onClick={createGroup} disabled={loading}>
-                    + Create Group
+                    + {t('groups.createBtn')}
                 </button>
             </div>
 
@@ -103,13 +145,33 @@ export default function GroupManager() {
                 {groups.map((group) => (
                     <div key={group.id} className="card">
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '15px' }}>
-                            <h3 style={{ fontSize: '18px' }}>{group.name} <span style={{ color: '#666', fontSize: '14px' }}>({group.channels.length} channels)</span></h3>
+                            {editingGroupId === group.id ? (
+                                <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+                                    <input
+                                        type="text"
+                                        value={editingName}
+                                        onChange={(e) => setEditingName(e.target.value)}
+                                    />
+                                    <button className="btn btn-primary" onClick={() => saveGroupName(group.id)}>Save</button>
+                                    <button className="btn" onClick={() => setEditingGroupId(null)}>Cancel</button>
+                                </div>
+                            ) : (
+                                <h3 style={{ fontSize: '18px', display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                    {group.name} 
+                                    <span style={{ color: '#666', fontSize: '14px', fontWeight: 'normal' }}>({group.channels.length} channels)</span>
+                                </h3>
+                            )}
+                            
+                            <div style={{ display: 'flex', gap: '5px' }}>
+                                <button className="btn" style={{ fontSize: '12px', padding: '5px 10px' }} onClick={() => startEditing(group)}>Edit</button>
+                                <button className="btn btn-danger" style={{ fontSize: '12px', padding: '5px 10px' }} onClick={() => deleteGroup(group.id)}>Delete</button>
+                            </div>
                         </div>
 
                         <div style={{ marginBottom: '15px', display: 'flex', gap: '10px' }}>
                             <input
                                 type="text"
-                                placeholder="Channel Handle (e.g. @MKBHD)"
+                                placeholder={t('groups.channelHandle')}
                                 value={activeGroupId === group.id ? newChannelHandle : ''}
                                 onChange={(e) => {
                                     setActiveGroupId(group.id);
@@ -118,7 +180,7 @@ export default function GroupManager() {
                                 style={{ maxWidth: '400px' }}
                             />
                             <button className="btn btn-primary" onClick={() => addChannel(group.id)} disabled={loading}>
-                                Add Channel
+                                {t('groups.addBtn')}
                             </button>
                         </div>
 
@@ -143,3 +205,4 @@ export default function GroupManager() {
         </div>
     );
 }
+

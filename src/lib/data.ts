@@ -48,6 +48,7 @@ export const addGroup = async (name: string) => {
     return newGroup;
 };
 
+
 export const addChannelToGroup = async (groupId: string, channel: Channel) => {
     const data = await getData();
     const groupIndex = data.groups.findIndex(g => g.id === groupId);
@@ -59,4 +60,24 @@ export const addChannelToGroup = async (groupId: string, channel: Channel) => {
         await saveData(data);
     }
     return data.groups[groupIndex];
+};
+
+export const updateGroup = async (id: string, name: string) => {
+    const data = await getData();
+    const groupIndex = data.groups.findIndex(g => g.id === id);
+    if (groupIndex === -1) throw new Error('Group not found');
+
+    data.groups[groupIndex].name = name;
+    await saveData(data);
+    return data.groups[groupIndex];
+};
+
+export const deleteGroup = async (id: string) => {
+    const data = await getData();
+    const groupIndex = data.groups.findIndex(g => g.id === id);
+    if (groupIndex === -1) throw new Error('Group not found');
+
+    data.groups.splice(groupIndex, 1);
+    await saveData(data);
+    return { success: true };
 };
